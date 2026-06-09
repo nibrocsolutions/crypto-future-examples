@@ -1,13 +1,446 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>crypto-future-examples</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Real-world future use cases for XRP, Flare, and Hedera (HBAR) — and how they work together." />
+  <title>Crypto Future Examples — XRP, Flare &amp; HBAR</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top">Crypto Future</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#overview">Overview</a>
+        <a href="#xrp">XRP</a>
+        <a href="#flare">Flare</a>
+        <a href="#hbar">HBAR</a>
+        <a href="#together">Together</a>
+        <a href="#tech">No Node?</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Real-world examples for the future</p>
+        <h1>How XRP, Flare &amp; HBAR can power tomorrow's economy</h1>
+        <p class="lead">
+          Three networks, three strengths: <strong>fast global settlement</strong> (XRP),
+          <strong>programmable data &amp; DeFi for non-smart-contract assets</strong> (Flare),
+          and <strong>enterprise-grade trust &amp; compliance</strong> (Hedera / HBAR).
+          This guide walks through concrete scenarios — not hype — and shows how they combine.
+        </p>
+        <div class="hero-chips">
+          <span class="chip chip-xrp">XRP Ledger</span>
+          <span class="chip chip-flare">Flare Network</span>
+          <span class="chip chip-hbar">Hedera HBAR</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="section">
+      <div class="container">
+        <h2>Why these three networks complement each other</h2>
+        <p class="section-intro">
+          Most blockchains try to do everything. In practice, specialized networks often win:
+          one optimized for payments, one for bringing external data and legacy assets on-chain,
+          and one for regulated enterprises that need predictable fees and audit trails.
+        </p>
+        <div class="grid three-col">
+          <article class="card card-xrp">
+            <h3>XRP Ledger</h3>
+            <p>Built for value transfer. 3–5 second settlement, tiny fees, native DEX, and ISO 20022 compatibility for bank messaging.</p>
+            <ul>
+              <li>Cross-border payments &amp; remittances</li>
+              <li>On-Demand Liquidity (ODL)</li>
+              <li>Tokenized deposits &amp; stablecoins</li>
+            </ul>
+          </article>
+          <article class="card card-flare">
+            <h3>Flare Network</h3>
+            <p>An EVM smart-contract chain with decentralized oracles and <em>F-Assets</em> — a way to use XRP (and other non-EVM assets) in DeFi without wrapping through a centralized bridge.</p>
+            <ul>
+              <li>Price feeds &amp; real-world data oracles</li>
+              <li>F-Assets: trustless representation of XRP on Flare</li>
+              <li>Cross-chain state verification</li>
+            </ul>
+          </article>
+          <article class="card card-hbar">
+            <h3>Hedera (HBAR)</h3>
+            <p>A public network governed by enterprises (Google, IBM, Boeing, etc.) with fixed low fees, native tokenization (HTS), and the Hedera Consensus Service for immutable event logs.</p>
+            <ul>
+              <li>Supply chain &amp; provenance tracking</li>
+              <li>Carbon credit &amp; ESG registries</li>
+              <li>Audit-grade event ordering (HCS)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="xrp" class="section section-alt">
+      <div class="container">
+        <div class="section-label label-xrp">XRP Ledger</div>
+        <h2>Real-world XRP use cases</h2>
+
+        <article class="use-case">
+          <div class="use-case-header">
+            <span class="use-case-num">01</span>
+            <h3>Cross-border B2B payments for a manufacturer</h3>
+          </div>
+          <p>
+            A German auto-parts supplier invoices a Mexican assembly plant for €2.4M monthly.
+            Today that payment crosses 2–3 correspondent banks, takes 2–5 business days, and costs
+            1–3% in FX spread and fees.
+          </p>
+          <div class="flow">
+            <div class="flow-step"><strong>Sender bank</strong><span>Initiates ISO 20022 payment instruction</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step"><strong>XRPL</strong><span>EUR stablecoin → XRP bridge → MXN stablecoin in ~4 sec</span></div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step"><strong>Receiver bank</strong><span>Credits supplier account same day</span></div>
+          </div>
+          <p class="detail">
+            <strong>Why XRP:</strong> The ledger's pathfinding finds the best exchange route across
+            its native DEX. Ripple's ODL uses XRP as a bridge asset so banks don't need pre-funded
+            nostro accounts in every corridor — freeing billions in trapped capital.
+          </p>
+        </article>
+
+        <article class="use-case">
+          <div class="use-case-header">
+            <span class="use-case-num">02</span>
+            <h3>Remittance corridor: US → Philippines</h3>
+          </div>
+          <p>
+            A nurse in California sends $500/month to family in Manila. Traditional remittance
+            services charge $8–15 per transfer and take hours to days.
+          </p>
+          <p class="detail">
+            A mobile wallet app converts USD → XRP on XRPL → PHP stablecoin, delivered to a
+            GCash-style wallet in under 10 seconds for fractions of a cent in network fees.
+            The family receives pesos instantly without the sender holding crypto long-term —
+            the app handles conversion behind the scenes.
+          </p>
+        </article>
+
+        <article class="use-case">
+          <div class="use-case-header">
+            <span class="use-case-num">03</span>
+            <h3>Tokenized bank deposits (RLUSD &amp; beyond)</h3>
+          </div>
+          <p>
+            Ripple's RLUSD and similar issuer-backed tokens on XRPL give institutions a
+            regulated on-ledger representation of USD. A fintech can offer yield-bearing
+            dollar accounts where every unit is provably backed 1:1, redeemable through
+            the issuing trust line — auditable in real time on the public ledger.
+          </p>
+        </article>
+
+        <article class="use-case">
+          <div class="use-case-header">
+            <span class="use-case-num">04</span>
+            <h3>CBDC bridge for central banks</h3>
+          </div>
+          <p>
+            Multiple central banks are piloting wholesale CBDCs. XRPL's federated sidechains and
+            interoperability work (e.g., with Palau's digital currency experiments) show how a
+            public ledger can connect siloed CBDC systems — allowing a Bank of France wCBDC to
+            settle against a Singapore dollar token without either nation giving up monetary sovereignty.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="flare" class="section">
+      <div class="container">
+        <div class="section-label label-flare">Flare Network</div>
+        <h2>Real-world Flare use cases</h2>
+
+        <article class="use-case">
+          <div class="use-case-header">
+            <span class="use-case-num">01</span>
+            <h3>F-Assets: XRP in DeFi without centralized wrapping</h3>
+          </div>
+          <p>
+            XRP on the XRP Ledger cannot run Ethereum-style smart contracts natively. Historically,
+            people wrapped XRP through centralized bridges — a major hack vector.
+          </p>
+          <p class="detail">
+            <strong>Flare's F-Assets protocol</strong> lets agents lock XRP on XRPL and mint
+            <code>FXRP</code> on Flare. Collateral providers stake FLR to insure the system.
+            If an agent misbehaves, collateral is slashed and users are made whole. The result:
+            XRP holders can supply liquidity on Flare DEXes, borrow against FXRP, or earn yield
+            — while the underlying XRP remains secured on its native chain.
+          </p>
+        </article>
+
+        <article class="use-case">
+          <div class="use-case-header">
+            <span class="use-case-num">02</span>
+            <h3>Decentralized oracles for insurance payouts</h3>
+          </div>
+          <p>
+            A parametric crop insurance smart contract on Flare pays farmers automatically when
+            rainfall drops below a threshold. Flare's <strong>FTSO</strong> (Flare Time Series Oracle)
+            aggregates price and weather data from dozens of independent providers.
+          </p>
+          <div class="flow vertical-flow">
+            <div class="flow-step"><strong>Weather stations &amp; NOAA feeds</strong><span>Raw data submitted by providers</span></div>
+            <div class="flow-arrow down">↓</div>
+            <div class="flow-step"><strong>FTSO consensus</strong><span>Medianized, manipulation-resistant value</span></div>
+            <div class="flow-arrow down">↓</div>
+            <div class="flow-step"><strong>Insurance contract</strong><span>Auto-pays $12,000 to farmer wallet</span></div>
+          </div>
+        </article>
+
+        <article class="use-case">
+          <div class="use-case-header">
+            <span class="use-case-num">03</span>
+            <h3>State Connector: prove XRPL payment inside a Flare contract</h3>
+          </div>
+          <p>
+            An escrow contract on Flare needs proof that a buyer sent 50,000 XRP on XRPL before
+            releasing tokenized real-estate shares. The State Connector verifies ledger data from
+            XRPL and makes it usable in EVM bytecode — no trusted middleman attesting "yes, the
+            payment happened."
+          </p>
+        </article>
+
+        <article class="use-case">
+          <div class="use-case-header">
+            <span class="use-case-num">04</span>
+            <h3>FXRP as collateral for real-world asset lending</h3>
+          </div>
+          <p>
+            A liquidity provider deposits FXRP into a Flare lending pool. Borrowers stake
+            tokenized invoices (from Hedera — see below) as secondary collateral. Interest rates
+            are set algorithmically. XRP's deep liquidity and Flare's programmability create
+            credit markets that XRPL alone cannot host.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="hbar" class="section section-alt">
+      <div class="container">
+        <div class="section-label label-hbar">Hedera Hashgraph</div>
+        <h2>Real-world HBAR use cases</h2>
+
+        <article class="use-case">
+          <div class="use-case-header">
+            <span class="use-case-num">01</span>
+            <h3>Supply chain provenance for pharmaceuticals</h3>
+          </div>
+          <p>
+            A vaccine shipment from manufacturer → distributor → hospital must be auditable.
+            Hedera Token Service (HTS) mints a non-fungible tracking token per pallet. Each
+            handoff writes a message to the <strong>Hedera Consensus Service (HCS)</strong> —
+            an immutable, timestamped log ordered fairly across the network.
+          </p>
+          <p class="detail">
+            Regulators query HCS topics to verify chain-of-custody in seconds. Fees are
+            predictable ($0.0001 per message) — critical for high-volume logistics. HBAR
+            fuels the network; enterprises don't need to hold volatile gas tokens in large amounts
+            because fee budgets are stable.
+          </p>
+        </article>
+
+        <article class="use-case">
+          <div class="use-case-header">
+            <span class="use-case-num">02</span>
+            <h3>Carbon credit registry &amp; ESG reporting</h3>
+          </div>
+          <p>
+            A reforestation project mints 10,000 tokenized carbon credits on HTS. When a
+            corporation retires credits to offset emissions, the burn is recorded on HCS and
+            flows into their ESG dashboard. Auditors — Deloitte, EY integrations exist — pull
+            directly from Hedera mirrors rather than trusting PDF reports.
+          </p>
+        </article>
+
+        <article class="use-case">
+          <div class="use-case-header">
+            <span class="use-case-num">03</span>
+            <h3>Tokenized real estate fractional ownership</h3>
+          </div>
+          <p>
+            A commercial building is tokenized into 1M HTS fungible tokens at $1 each.
+            KYC/AML checks gate the token via Hedera's native compliance hooks. Rental income
+            is distributed as stablecoin airdrops to token holders. Property management events
+            (leases signed, maintenance completed) stream to an HCS topic investors can subscribe to.
+          </p>
+        </article>
+
+        <article class="use-case">
+          <div class="use-case-header">
+            <span class="use-case-num">04</span>
+            <h3>Central bank &amp; enterprise audit trails</h3>
+          </div>
+          <p>
+            The Saudi Central Bank (SAMA) and others have explored Hedera for audit infrastructure.
+            Every policy change, wire authorization, or trade settlement produces an HCS message
+            with a consensus timestamp provable in court — stronger than a private database log
+            because no single party controls ordering.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="together" class="section section-highlight">
+      <div class="container">
+        <h2>How XRP, Flare &amp; HBAR work together</h2>
+        <p class="section-intro">
+          The real power emerges when each network does what it's best at. Below is a detailed
+          end-to-end scenario: <strong>international trade finance for agricultural exports</strong>.
+        </p>
+
+        <div class="scenario">
+          <h3>Scenario: Brazilian coffee exporter → Japanese roaster ($1.2M shipment)</h3>
+
+          <ol class="scenario-steps">
+            <li>
+              <strong>Hedera — origination &amp; compliance</strong>
+              <p>
+                The exporter's cooperative mints an HTS token representing the bill of lading and
+                quality certificate. HCS logs every custody transfer (farm → port → vessel). The
+                Japanese buyer's compliance team verifies the audit trail via a mirror node API.
+              </p>
+            </li>
+            <li>
+              <strong>Flare — escrow &amp; conditions</strong>
+              <p>
+                A smart contract on Flare holds the deal logic: release payment when (a) HCS
+                confirms port departure, (b) FTSO oracle price for coffee futures is within agreed
+                bounds, and (c) State Connector verifies an XRPL payment from the buyer's escrow account.
+                The exporter posts FXRP as performance bond collateral.
+              </p>
+            </li>
+            <li>
+              <strong>XRP Ledger — settlement</strong>
+              <p>
+                When conditions are met, the contract triggers an XRPL payment: USD stablecoin
+                converts through the native DEX into BRL stablecoin and reaches the cooperative's
+                wallet in seconds. No correspondent banks, no 5-day float.
+              </p>
+            </li>
+            <li>
+              <strong>Flare — post-settlement DeFi</strong>
+              <p>
+                The cooperative immediately supplies a portion of received value (as FXRP) to a
+                Flare liquidity pool, earning yield while they wait for the next harvest cycle —
+                capital that would otherwise sit idle in a bank account.
+              </p>
+            </li>
+            <li>
+              <strong>Hedera — reporting &amp; ESG</strong>
+              <p>
+                Carbon-neutral shipping credits are retired on Hedera. The full trade — documents,
+                payments, carbon offsets — is reconstructable from HCS topics for the roaster's
+                annual sustainability report.
+              </p>
+            </li>
+          </ol>
+
+          <div class="integration-diagram" role="img" aria-label="Integration flow diagram">
+            <div class="diagram-row">
+              <div class="diagram-node node-hbar">Hedera<br><small>Documents · Audit · ESG</small></div>
+              <div class="diagram-connector">↔</div>
+              <div class="diagram-node node-flare">Flare<br><small>Contracts · Oracles · FXRP</small></div>
+              <div class="diagram-connector">↔</div>
+              <div class="diagram-node node-xrp">XRPL<br><small>Settlement · Liquidity</small></div>
+            </div>
+          </div>
+
+          <table class="roles-table">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Network</th>
+                <th>What it handles</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Trust &amp; compliance layer</td>
+                <td><span class="badge badge-hbar">HBAR</span></td>
+                <td>Tokenized docs, KYC gates, immutable event logs</td>
+              </tr>
+              <tr>
+                <td>Logic &amp; data layer</td>
+                <td><span class="badge badge-flare">Flare</span></td>
+                <td>Escrow rules, oracle prices, XRP in DeFi via F-Assets</td>
+              </tr>
+              <tr>
+                <td>Money movement layer</td>
+                <td><span class="badge badge-xrp">XRP</span></td>
+                <td>Fast final settlement, FX bridging, institutional stablecoins</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid two-col secondary-scenarios">
+          <article class="card">
+            <h3>Micro-scenario: Payroll across borders</h3>
+            <p>HBAR logs approved payroll batch → XRPL distributes stablecoins to 50 country-specific wallets in minutes → employees in Flare regions optionally stake FXRP for savings yield.</p>
+          </article>
+          <article class="card">
+            <h3>Micro-scenario: Disaster relief</h3>
+            <p>NGO mints relief vouchers on Hedera → Flare contracts release funds when FTSO confirms trigger event (earthquake magnitude) → XRPL sends stablecoins to local partner wallets instantly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech" class="section section-alt">
+      <div class="container">
+        <h2>Running this site — no Node required</h2>
+        <p class="section-intro">
+          This project is plain <strong>HTML, CSS, and JavaScript</strong>. No npm, no build step,
+          no framework. Alternatives to Node-based stacks:
+        </p>
+        <div class="grid three-col">
+          <article class="card">
+            <h3>Static HTML (this site)</h3>
+            <p>Double-click <code>index.html</code> or open it in any browser. Easiest possible setup — zero install.</p>
+          </article>
+          <article class="card">
+            <h3>Python built-in server</h3>
+            <p><code>python3 -m http.server</code> — one command if you already have Python (pre-installed on macOS).</p>
+          </article>
+          <article class="card">
+            <h3>Other options</h3>
+            <p>PHP built-in server, Ruby <code>webrick</code>, VS Code Live Server extension, or host free on GitHub Pages / Cloudflare Pages.</p>
+          </article>
+        </div>
+        <div class="run-box">
+          <h3>Quick start</h3>
+          <pre><code># Option A — just open the file
+open index.html
+
+# Option B — local server (Python, already on your Mac)
+python3 -m http.server 8080
+# Then visit http://localhost:8080</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Educational examples — not financial advice. Built as static HTML for simplicity.</p>
+      <p><a href="https://github.com/nibrocsolutions/crypto-future-examples">View on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
 </html>

@@ -1,73 +1,56 @@
-# React + TypeScript + Vite
+# Crypto Future Examples
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A static web guide explaining real-world future use cases for **XRP**, **Flare**, and **Hedera (HBAR)** — and how they can work together.
 
-Currently, two official plugins are available:
+No Node.js, npm, or build step required.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
+**Easiest — open in your browser:**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+open index.html
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+**Or use Python's built-in server (pre-installed on macOS):**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+python3 -m http.server 8080
 ```
+
+Then visit [http://localhost:8080](http://localhost:8080)
+
+## What's inside
+
+| Section | Topics |
+|---------|--------|
+| **XRP** | Cross-border B2B payments, remittances, tokenized deposits, CBDC bridges |
+| **Flare** | F-Assets (FXRP), decentralized oracles, State Connector, DeFi collateral |
+| **HBAR** | Supply chain provenance, carbon credits, tokenized real estate, audit trails |
+| **Together** | End-to-end trade finance scenario combining all three networks |
+
+## Project structure
+
+```
+index.html      # Main page
+css/styles.css  # Styling
+js/main.js      # Mobile nav (optional)
+favicon.svg
+```
+
+## Other ways to host (no Node)
+
+- **GitHub Pages** — push to GitHub, enable Pages on the repo
+- **Cloudflare Pages** — connect repo, no build command needed
+- **VS Code Live Server** — right-click `index.html` → "Open with Live Server"
+
+## Why static HTML instead of Node/React?
+
+| Approach | Pros |
+|----------|------|
+| **Static HTML** (this project) | Zero install, works offline, edit and refresh |
+| **Python `http.server`** | One command, already on most Macs |
+| **PHP built-in server** | `php -S localhost:8080` if PHP is installed |
+| **GitHub Pages** | Free hosting, auto-deploys from git |
+
+Node-based stacks (Vite, React, Next.js) are great for large apps but overkill for a content site like this.
