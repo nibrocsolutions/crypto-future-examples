@@ -17,6 +17,7 @@
       </button>
       <nav class="site-nav" aria-label="Main">
         <a href="#overview">Overview</a>
+        <a href="#trends">Trends</a>
         <a href="#xrp">XRP</a>
         <a href="#flare">Flare</a>
         <a href="#hbar">HBAR</a>
@@ -34,22 +35,12 @@
           <span class="ticker-price" aria-live="polite">—</span>
           <span class="ticker-change" title="24 hour change">—</span>
         </div>
-        <div class="ticker-trends" aria-label="XRP price trends">
-          <span class="trend" data-period="1y"><span class="trend-label">1Y</span><span class="trend-val">—</span></span>
-          <span class="trend" data-period="3y"><span class="trend-label">3Y</span><span class="trend-val">—</span></span>
-          <span class="trend" data-period="5y"><span class="trend-label">5Y</span><span class="trend-val">—</span></span>
-        </div>
       </div>
       <div class="ticker-item ticker-flare" data-coin="flare">
         <div class="ticker-main">
           <span class="ticker-symbol">FLR</span>
           <span class="ticker-price" aria-live="polite">—</span>
           <span class="ticker-change" title="24 hour change">—</span>
-        </div>
-        <div class="ticker-trends" aria-label="FLR price trends">
-          <span class="trend" data-period="1y"><span class="trend-label">1Y</span><span class="trend-val">—</span></span>
-          <span class="trend" data-period="3y"><span class="trend-label">3Y</span><span class="trend-val">—</span></span>
-          <span class="trend" data-period="5y"><span class="trend-label">5Y</span><span class="trend-val">—</span></span>
         </div>
       </div>
       <div class="ticker-item ticker-hbar" data-coin="hbar">
@@ -58,13 +49,8 @@
           <span class="ticker-price" aria-live="polite">—</span>
           <span class="ticker-change" title="24 hour change">—</span>
         </div>
-        <div class="ticker-trends" aria-label="HBAR price trends">
-          <span class="trend" data-period="1y"><span class="trend-label">1Y</span><span class="trend-val">—</span></span>
-          <span class="trend" data-period="3y"><span class="trend-label">3Y</span><span class="trend-val">—</span></span>
-          <span class="trend" data-period="5y"><span class="trend-label">5Y</span><span class="trend-val">—</span></span>
-        </div>
       </div>
-      <span class="ticker-updated" id="ticker-updated" title="Live price from CoinGecko; 1Y/3Y/5Y vs. historical close">Loading…</span>
+      <span class="ticker-updated" id="ticker-updated" title="Live price from CoinGecko">Loading…</span>
     </div>
   </div>
 
@@ -127,7 +113,105 @@
       </div>
     </section>
 
-    <section id="xrp" class="section section-alt">
+    <section id="trends" class="section section-alt">
+      <div class="container">
+        <h2>Price trends &amp; charts</h2>
+        <p class="section-intro">
+          Live USD prices with <strong>1-year</strong>, <strong>3-year</strong>, and <strong>5-year</strong>
+          performance vs. historical daily closes. Select a time range to update all charts.
+          Data from Yahoo Finance; live spot prices from CoinGecko.
+        </p>
+
+        <div class="chart-period-nav" role="tablist" aria-label="Chart time range">
+          <button type="button" class="period-btn active" data-period="1y" role="tab" aria-selected="true">1 Year</button>
+          <button type="button" class="period-btn" data-period="3y" role="tab" aria-selected="false">3 Years</button>
+          <button type="button" class="period-btn" data-period="5y" role="tab" aria-selected="false">5 Years</button>
+          <button type="button" class="period-btn" data-period="max" role="tab" aria-selected="false">All Available</button>
+        </div>
+
+        <div class="grid three-col chart-grid">
+          <article class="chart-card chart-card-xrp" data-coin="xrp">
+            <header class="chart-card-header">
+              <div>
+                <h3>XRP</h3>
+                <p class="chart-card-name">XRP Ledger</p>
+              </div>
+              <div class="chart-card-price">
+                <span class="chart-live-price">—</span>
+                <span class="chart-live-change">—</span>
+              </div>
+            </header>
+            <div class="chart-trend-row">
+              <div class="chart-stat"><span class="chart-stat-label">1Y</span><span class="chart-stat-val" data-period="1y">—</span></div>
+              <div class="chart-stat"><span class="chart-stat-label">3Y</span><span class="chart-stat-val" data-period="3y">—</span></div>
+              <div class="chart-stat"><span class="chart-stat-label">5Y</span><span class="chart-stat-val" data-period="5y">—</span></div>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="price-chart" aria-label="XRP price chart"></canvas>
+              <div class="chart-labels">
+                <span class="chart-start-label">—</span>
+                <span class="chart-end-label">—</span>
+              </div>
+            </div>
+            <p class="chart-range-change">Period return: <strong class="chart-period-return">—</strong></p>
+          </article>
+
+          <article class="chart-card chart-card-flare" data-coin="flare">
+            <header class="chart-card-header">
+              <div>
+                <h3>FLR</h3>
+                <p class="chart-card-name">Flare Network</p>
+              </div>
+              <div class="chart-card-price">
+                <span class="chart-live-price">—</span>
+                <span class="chart-live-change">—</span>
+              </div>
+            </header>
+            <div class="chart-trend-row">
+              <div class="chart-stat"><span class="chart-stat-label">1Y</span><span class="chart-stat-val" data-period="1y">—</span></div>
+              <div class="chart-stat"><span class="chart-stat-label">3Y</span><span class="chart-stat-val" data-period="3y">—</span></div>
+              <div class="chart-stat"><span class="chart-stat-label">5Y</span><span class="chart-stat-val" data-period="5y">—</span></div>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="price-chart" aria-label="FLR price chart"></canvas>
+              <div class="chart-labels">
+                <span class="chart-start-label">—</span>
+                <span class="chart-end-label">—</span>
+              </div>
+            </div>
+            <p class="chart-range-change">Period return: <strong class="chart-period-return">—</strong></p>
+          </article>
+
+          <article class="chart-card chart-card-hbar" data-coin="hbar">
+            <header class="chart-card-header">
+              <div>
+                <h3>HBAR</h3>
+                <p class="chart-card-name">Hedera</p>
+              </div>
+              <div class="chart-card-price">
+                <span class="chart-live-price">—</span>
+                <span class="chart-live-change">—</span>
+              </div>
+            </header>
+            <div class="chart-trend-row">
+              <div class="chart-stat"><span class="chart-stat-label">1Y</span><span class="chart-stat-val" data-period="1y">—</span></div>
+              <div class="chart-stat"><span class="chart-stat-label">3Y</span><span class="chart-stat-val" data-period="3y">—</span></div>
+              <div class="chart-stat"><span class="chart-stat-label">5Y</span><span class="chart-stat-val" data-period="5y">—</span></div>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="price-chart" aria-label="HBAR price chart"></canvas>
+              <div class="chart-labels">
+                <span class="chart-start-label">—</span>
+                <span class="chart-end-label">—</span>
+              </div>
+            </div>
+            <p class="chart-range-change">Period return: <strong class="chart-period-return">—</strong></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="xrp" class="section">
       <div class="container">
         <div class="section-label label-xrp">XRP Ledger</div>
         <h2>Real-world XRP use cases</h2>
@@ -483,6 +567,7 @@ python3 -m http.server 8080
     </div>
   </footer>
 
+  <script src="js/charts.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

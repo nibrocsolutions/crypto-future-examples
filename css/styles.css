@@ -88,16 +88,15 @@ body {
 .ticker-inner {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.75rem 2rem;
+  align-items: center;
+  gap: 1rem 2rem;
   padding: 0.65rem 0;
   font-size: 0.88rem;
 }
 
 .ticker-item {
   display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  align-items: center;
   transition: opacity 0.3s;
 }
 
@@ -106,37 +105,6 @@ body {
   align-items: center;
   gap: 0.55rem;
 }
-
-.ticker-trends {
-  display: flex;
-  gap: 0.45rem;
-}
-
-.trend {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.72rem;
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
-}
-
-.trend-label {
-  color: var(--text-muted);
-  font-weight: 600;
-  font-size: 0.68rem;
-}
-
-.trend-val {
-  font-family: var(--mono);
-  font-weight: 600;
-  font-size: 0.72rem;
-}
-
-.trend-val.up { color: #34d399; }
-.trend-val.down { color: #f87171; }
 
 .ticker-item.flash {
   animation: ticker-flash 0.6s ease;
@@ -190,6 +158,174 @@ body {
   font-size: 0.75rem;
   color: var(--text-muted);
 }
+
+/* Trends section & charts */
+.chart-period-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.period-btn {
+  font-family: var(--font);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.period-btn:hover {
+  color: var(--text);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.period-btn.active {
+  background: rgba(0, 170, 228, 0.15);
+  border-color: rgba(0, 170, 228, 0.45);
+  color: var(--xrp);
+}
+
+.chart-grid {
+  align-items: stretch;
+}
+
+.chart-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.chart-card-xrp { border-top: 3px solid var(--xrp); }
+.chart-card-flare { border-top: 3px solid var(--flare); }
+.chart-card-hbar { border-top: 3px solid var(--hbar); }
+
+.chart-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.chart-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.chart-card-name {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.chart-card-price {
+  text-align: right;
+}
+
+.chart-live-price {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.chart-live-change {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-top: 0.2rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.chart-live-change.up {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.12);
+}
+
+.chart-live-change.down {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.chart-trend-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chart-stat {
+  flex: 1;
+  text-align: center;
+  padding: 0.45rem 0.3rem;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.chart-stat-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.15rem;
+}
+
+.chart-stat-val {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.chart-stat-val.up { color: #34d399; }
+.chart-stat-val.down { color: #f87171; }
+
+.chart-wrap {
+  position: relative;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.25rem 0.25rem;
+}
+
+.price-chart {
+  display: block;
+  width: 100%;
+  height: 140px;
+}
+
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem 0;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-family: var(--mono);
+}
+
+.chart-range-change {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.chart-period-return {
+  font-family: var(--mono);
+}
+
+.chart-period-return.up { color: #34d399; }
+.chart-period-return.down { color: #f87171; }
 
 .nav-toggle {
   display: none;
@@ -580,10 +716,6 @@ code {
 
   .ticker-inner {
     gap: 0.75rem 1rem;
-  }
-
-  .ticker-item {
-    flex: 1 1 100%;
   }
 
   .ticker-updated {

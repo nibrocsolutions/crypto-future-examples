@@ -20,9 +20,9 @@ python3 -m http.server 8080
 
 Then visit [http://localhost:8080](http://localhost:8080)
 
-## Live tickers
+## Live tickers & trends
 
-The header bar shows live USD prices (CoinGecko) plus **1Y, 3Y, and 5Y** percentage trends vs. historical daily closes (Yahoo Finance). Trends update as the live price changes; historical baselines refresh every 30 minutes (with `data/trends.json` as fallback).
+The header bar shows live USD prices (CoinGecko). The **Trends** section includes interactive price charts with **1Y, 3Y, 5Y**, and all-available time ranges, plus multi-year return stats. Chart data from Yahoo Finance; `data/trends.json` is the offline fallback.
 
 ## What's inside
 
@@ -38,7 +38,9 @@ The header bar shows live USD prices (CoinGecko) plus **1Y, 3Y, and 5Y** percent
 ```
 index.html      # Main page
 css/styles.css  # Styling
-js/main.js      # Mobile nav (optional)
+js/main.js      # Prices, trends, nav
+js/charts.js    # Canvas price charts
+data/trends.json
 favicon.svg
 ```
 
