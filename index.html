@@ -29,21 +29,42 @@
   <div class="ticker-bar" aria-label="Live crypto prices">
     <div class="container ticker-inner">
       <div class="ticker-item ticker-xrp" data-coin="xrp">
-        <span class="ticker-symbol">XRP</span>
-        <span class="ticker-price" aria-live="polite">—</span>
-        <span class="ticker-change">—</span>
+        <div class="ticker-main">
+          <span class="ticker-symbol">XRP</span>
+          <span class="ticker-price" aria-live="polite">—</span>
+          <span class="ticker-change" title="24 hour change">—</span>
+        </div>
+        <div class="ticker-trends" aria-label="XRP price trends">
+          <span class="trend" data-period="1y"><span class="trend-label">1Y</span><span class="trend-val">—</span></span>
+          <span class="trend" data-period="3y"><span class="trend-label">3Y</span><span class="trend-val">—</span></span>
+          <span class="trend" data-period="5y"><span class="trend-label">5Y</span><span class="trend-val">—</span></span>
+        </div>
       </div>
       <div class="ticker-item ticker-flare" data-coin="flare">
-        <span class="ticker-symbol">FLR</span>
-        <span class="ticker-price" aria-live="polite">—</span>
-        <span class="ticker-change">—</span>
+        <div class="ticker-main">
+          <span class="ticker-symbol">FLR</span>
+          <span class="ticker-price" aria-live="polite">—</span>
+          <span class="ticker-change" title="24 hour change">—</span>
+        </div>
+        <div class="ticker-trends" aria-label="FLR price trends">
+          <span class="trend" data-period="1y"><span class="trend-label">1Y</span><span class="trend-val">—</span></span>
+          <span class="trend" data-period="3y"><span class="trend-label">3Y</span><span class="trend-val">—</span></span>
+          <span class="trend" data-period="5y"><span class="trend-label">5Y</span><span class="trend-val">—</span></span>
+        </div>
       </div>
       <div class="ticker-item ticker-hbar" data-coin="hbar">
-        <span class="ticker-symbol">HBAR</span>
-        <span class="ticker-price" aria-live="polite">—</span>
-        <span class="ticker-change">—</span>
+        <div class="ticker-main">
+          <span class="ticker-symbol">HBAR</span>
+          <span class="ticker-price" aria-live="polite">—</span>
+          <span class="ticker-change" title="24 hour change">—</span>
+        </div>
+        <div class="ticker-trends" aria-label="HBAR price trends">
+          <span class="trend" data-period="1y"><span class="trend-label">1Y</span><span class="trend-val">—</span></span>
+          <span class="trend" data-period="3y"><span class="trend-label">3Y</span><span class="trend-val">—</span></span>
+          <span class="trend" data-period="5y"><span class="trend-label">5Y</span><span class="trend-val">—</span></span>
+        </div>
       </div>
-      <span class="ticker-updated" id="ticker-updated">Loading…</span>
+      <span class="ticker-updated" id="ticker-updated" title="Live price from CoinGecko; 1Y/3Y/5Y vs. historical close">Loading…</span>
     </div>
   </div>
 

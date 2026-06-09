@@ -15,15 +15,26 @@ if (toggle && nav) {
   });
 }
 
-/* Live price tickers via CoinGecko (free, no API key) */
+/* Live price tickers + 1/3/5 year trends */
 const COINS = {
-  xrp: { id: 'ripple', decimals: 4 },
-  flare: { id: 'flare-networks', decimals: 5 },
-  hbar: { id: 'hedera-hashgraph', decimals: 5 },
+  xrp: { id: 'ripple', yahoo: 'XRP-USD', decimals: 4 },
+  flare: { id: 'flare-networks', yahoo: 'FLR-USD', decimals: 5 },
+  hbar: { id: 'hedera-hashgraph', yahoo: 'HBAR-USD', decimals: 5 },
 };
 
-const REFRESH_MS = 60_000;
-let lastFetch = 0;
+const TREND_PERIODS = [
+  { key: '1y', days: 365 },
+  { key: '3y', days: 1095 },
+  { key: '5y', days: 1825 },
+];
+
+const PRICE_REFRESH_MS = 60_000;
+const TREND_REFRESH_MS = 30 * 60_000;
+const DAY_SEC = 86400;
+
+let lastPriceFetch = 0;
+const currentPrices = {};
+const pastPrices = {};
 
 function formatPrice(value, decimals) {
   return new Intl.NumberFormat('en-US', {
@@ -39,9 +50,16 @@ function formatChange(pct) {
   return `${sign}${pct.toFixed(2)}%`;
 }
 
+function pctChange(current, past) {
+  if (!past || past <= 0 || current == null) return null;
+  return ((current - past) / past) * 100;
+}
+
 function setTickerState(coin, { price, change }) {
   const el = document.querySelector(`.ticker-item[data-coin="${coin}"]`);
   if (!el) return;
+
+  currentPrices[coin] = price;
 
   const priceEl = el.querySelector('.ticker-price');
   const changeEl = el.querySelector('.ticker-change');
@@ -52,11 +70,50 @@ function setTickerState(coin, { price, change }) {
   changeEl.classList.add(change >= 0 ? 'up' : 'down');
   el.classList.add('flash');
   setTimeout(() => el.classList.remove('flash'), 600);
+
+  updateTrendsForCoin(coin);
+}
+
+function setTrendState(coin, period, pct) {
+  const el = document.querySelector(
+    `.ticker-item[data-coin="${coin}"] .trend[data-period="${period}"] .trend-val`,
+  );
+  if (!el) return;
+
+  if (pct === null) {
+    el.textContent = '—';
+    el.classList.remove('up', 'down');
+    el.title = 'Insufficient history (e.g. FLR launched 2023)';
+    return;
+  }
+
+  el.textContent = formatChange(pct);
+  el.classList.remove('up', 'down');
+  el.classList.add(pct >= 0 ? 'up' : 'down');
+  el.title = `${period.toUpperCase()} return vs. price ${period.replace('y', ' year')} ago`;
+}
+
+function updateTrendsForCoin(coin) {
+  const current = currentPrices[coin];
+  const past = pastPrices[coin];
+  if (!past) return;
+
+  for (const { key } of TREND_PERIODS) {
+    setTrendState(coin, key, pctChange(current, past[key]));
+  }
 }
 
 function setTickerError(msg) {
   const updated = document.getElementById('ticker-updated');
   if (updated) updated.textContent = msg;
+}
+
+function updateTimestamp() {
+  const el = document.getElementById('ticker-updated');
+  if (!el || !lastPriceFetch) return;
+
+  const secs = Math.floor((Date.now() - lastPriceFetch) / 1000);
+  el.textContent = secs < 5 ? 'Just updated' : `Updated ${secs}s ago`;
 }
 
 async function fetchTickers() {
@@ -79,19 +136,87 @@ async function fetchTickers() {
     });
   }
 
-  lastFetch = Date.now();
+  lastPriceFetch = Date.now();
   updateTimestamp();
 }
 
-function updateTimestamp() {
-  const el = document.getElementById('ticker-updated');
-  if (!el || !lastFetch) return;
+function priceAtDaysAgo(timestamps, closes, daysAgo) {
+  if (!timestamps.length) return null;
 
-  const secs = Math.floor((Date.now() - lastFetch) / 1000);
-  el.textContent = secs < 5 ? 'Just updated' : `Updated ${secs}s ago`;
+  const target = timestamps[timestamps.length - 1] - daysAgo * DAY_SEC;
+  const oldest = timestamps[0];
+
+  if (target < oldest - 14 * DAY_SEC) return null;
+
+  let bestIdx = 0;
+  let bestDiff = Infinity;
+
+  for (let i = 0; i < timestamps.length; i++) {
+    if (closes[i] == null) continue;
+    const diff = Math.abs(timestamps[i] - target);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      bestIdx = i;
+    }
+  }
+
+  if (bestDiff > 21 * DAY_SEC) return null;
+
+  return closes[bestIdx];
+}
+
+async function fetchYahooHistory(yahooSymbol) {
+  const url =
+    `https://query1.finance.yahoo.com/v8/finance/chart/${yahooSymbol}` +
+    `?interval=1d&range=5y`;
+
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Yahoo ${res.status}`);
+
+  const json = await res.json();
+  const result = json?.chart?.result?.[0];
+  if (!result) throw new Error('No chart data');
+
+  return {
+    timestamps: result.timestamp ?? [],
+    closes: result.indicators?.quote?.[0]?.close ?? [],
+  };
+}
+
+function applyPastPrices(coin, past) {
+  pastPrices[coin] = past;
+  updateTrendsForCoin(coin);
+}
+
+async function loadTrendsFallback() {
+  const res = await fetch('data/trends.json');
+  if (!res.ok) throw new Error('trends.json missing');
+
+  const data = await res.json();
+  for (const [coin, entry] of Object.entries(data.coins ?? {})) {
+    if (entry.past) applyPastPrices(coin, entry.past);
+  }
+}
+
+async function fetchLivePastPrices() {
+  for (const [coin, meta] of Object.entries(COINS)) {
+    try {
+      const { timestamps, closes } = await fetchYahooHistory(meta.yahoo);
+      const past = {};
+      for (const { key, days } of TREND_PERIODS) {
+        past[key] = priceAtDaysAgo(timestamps, closes, days);
+      }
+      applyPastPrices(coin, past);
+    } catch {
+      /* keep fallback values */
+    }
+    await new Promise((r) => setTimeout(r, 400));
+  }
 }
 
 async function initTickers() {
+  await loadTrendsFallback().catch(() => {});
+
   try {
     await fetchTickers();
   } catch {
@@ -106,7 +231,10 @@ async function initTickers() {
     return;
   }
 
-  setInterval(fetchTickers, REFRESH_MS);
+  fetchLivePastPrices();
+
+  setInterval(fetchTickers, PRICE_REFRESH_MS);
+  setInterval(fetchLivePastPrices, TREND_REFRESH_MS);
   setInterval(updateTimestamp, 1000);
 }
 
