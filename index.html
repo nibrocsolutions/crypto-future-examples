@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Real-world future use cases for XRP, Flare, and Hedera (HBAR) — and how they work together." />
-  <title>Crypto Future Examples — XRP, Flare &amp; HBAR</title>
+  <meta name="description" content="Updated real-world future use cases for XRP, Flare, HBAR, RLUSD, Songbird, Stellar, XDC, and Quant — and how they work together." />
+  <title>Crypto Future Examples — XRP, Flare, HBAR &amp; Related Networks</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -21,6 +21,7 @@
         <a href="#xrp">XRP</a>
         <a href="#flare">Flare</a>
         <a href="#hbar">HBAR</a>
+        <a href="#related">Related</a>
         <a href="#together">Together</a>
         <a href="#tech">No Node?</a>
       </nav>
@@ -50,6 +51,34 @@
           <span class="ticker-change" title="24 hour change">—</span>
         </div>
       </div>
+      <div class="ticker-item ticker-xlm" data-coin="xlm">
+        <div class="ticker-main">
+          <span class="ticker-symbol">XLM</span>
+          <span class="ticker-price" aria-live="polite">—</span>
+          <span class="ticker-change" title="24 hour change">—</span>
+        </div>
+      </div>
+      <div class="ticker-item ticker-xdc" data-coin="xdc">
+        <div class="ticker-main">
+          <span class="ticker-symbol">XDC</span>
+          <span class="ticker-price" aria-live="polite">—</span>
+          <span class="ticker-change" title="24 hour change">—</span>
+        </div>
+      </div>
+      <div class="ticker-item ticker-qnt" data-coin="qnt">
+        <div class="ticker-main">
+          <span class="ticker-symbol">QNT</span>
+          <span class="ticker-price" aria-live="polite">—</span>
+          <span class="ticker-change" title="24 hour change">—</span>
+        </div>
+      </div>
+      <div class="ticker-item ticker-sgb" data-coin="sgb">
+        <div class="ticker-main">
+          <span class="ticker-symbol">SGB</span>
+          <span class="ticker-price" aria-live="polite">—</span>
+          <span class="ticker-change" title="24 hour change">—</span>
+        </div>
+      </div>
       <span class="ticker-updated" id="ticker-updated" title="Live price from CoinGecko">Loading…</span>
     </div>
   </div>
@@ -57,59 +86,64 @@
   <main id="top">
     <section class="hero">
       <div class="container">
-        <p class="eyebrow">Real-world examples for the future</p>
+        <p class="eyebrow">Updated Dec 2026 · Real-world examples for the future</p>
         <h1>How XRP, Flare &amp; HBAR can power tomorrow's economy</h1>
         <p class="lead">
-          Three networks, three strengths: <strong>fast global settlement</strong> (XRP),
-          <strong>programmable data &amp; DeFi for non-smart-contract assets</strong> (Flare),
-          and <strong>enterprise-grade trust &amp; compliance</strong> (Hedera / HBAR).
-          This guide walks through concrete scenarios — not hype — and shows how they combine.
+          Three complementary stacks: <strong>fast global settlement</strong> (XRP + RLUSD),
+          <strong>data-backed DeFi for non-EVM assets</strong> (Flare / FXRP / Songbird),
+          and <strong>enterprise trust, ESG &amp; tokenization</strong> (Hedera / HBAR).
+          This guide reflects 2025–2026 adoption — plus related networks worth watching.
         </p>
         <div class="hero-chips">
           <span class="chip chip-xrp">XRP Ledger</span>
           <span class="chip chip-flare">Flare Network</span>
           <span class="chip chip-hbar">Hedera HBAR</span>
+          <span class="chip chip-rlusd">RLUSD</span>
+          <span class="chip chip-xlm">Stellar</span>
+          <span class="chip chip-xdc">XDC</span>
+          <span class="chip chip-qnt">Quant</span>
         </div>
       </div>
     </section>
 
     <section id="overview" class="section">
       <div class="container">
-        <h2>Why these three networks complement each other</h2>
+        <h2>Why these networks complement each other</h2>
         <p class="section-intro">
-          Most blockchains try to do everything. In practice, specialized networks often win:
-          one optimized for payments, one for bringing external data and legacy assets on-chain,
-          and one for regulated enterprises that need predictable fees and audit trails.
+          Specialization is winning. Payments rails, data/oracles, and enterprise audit layers
+          solve different bottlenecks — then connect. Below is the core trio; related tokens
+          that fill adjacent niches appear later.
         </p>
         <div class="grid three-col">
           <article class="card card-xrp">
-            <h3>XRP Ledger</h3>
-            <p>Built for value transfer. 3–5 second settlement, tiny fees, native DEX, and ISO 20022 compatibility for bank messaging.</p>
+            <h3>XRP Ledger + RLUSD</h3>
+            <p>Built for value transfer. ~3–5s settlement, tiny fees, native DEX, ISO 20022-friendly messaging, and Ripple’s enterprise stablecoin RLUSD.</p>
             <ul>
-              <li>Cross-border payments &amp; remittances</li>
-              <li>On-Demand Liquidity (ODL)</li>
-              <li>Tokenized deposits &amp; stablecoins</li>
+              <li>ODL cross-border payments (~$15B volume in 2024)</li>
+              <li>RLUSD for remittance, treasury &amp; card settlement pilots</li>
+              <li>RWA settlement (e.g. tokenized Treasuries on XRPL)</li>
             </ul>
           </article>
           <article class="card card-flare">
             <h3>Flare Network</h3>
-            <p>An EVM smart-contract chain with decentralized oracles and <em>F-Assets</em> — a way to use XRP (and other non-EVM assets) in DeFi without wrapping through a centralized bridge.</p>
+            <p>EVM chain with enshrined oracles (FTSO) and the Flare Data Connector (FDC). FXRP went live on mainnet in Sept 2025, unlocking XRP DeFi without centralized wrappers.</p>
             <ul>
-              <li>Price feeds &amp; real-world data oracles</li>
-              <li>F-Assets: trustless representation of XRP on Flare</li>
-              <li>Cross-chain state verification</li>
+              <li>F-Assets / FXRP collateralized mint &amp; redeem</li>
+              <li>FTSOv2 price &amp; time-series feeds</li>
+              <li>Songbird (SGB) canary network for live protocol testing</li>
             </ul>
           </article>
           <article class="card card-hbar">
             <h3>Hedera (HBAR)</h3>
-            <p>A public network governed by enterprises (Google, IBM, Boeing, etc.) with fixed low fees, native tokenization (HTS), and the Hedera Consensus Service for immutable event logs.</p>
+            <p>Public network with enterprise council governance, fixed low fees, Hedera Token Service, Consensus Service (HCS), and Guardian for ESG/carbon workflows.</p>
             <ul>
-              <li>Supply chain &amp; provenance tracking</li>
-              <li>Carbon credit &amp; ESG registries</li>
-              <li>Audit-grade event ordering (HCS)</li>
+              <li>Supply chain &amp; provenance (HCS)</li>
+              <li>Carbon / ESG (DOVU, Guardian, B4ECarbon)</li>
+              <li>Tokenized RWAs with compliance hooks</li>
             </ul>
           </article>
         </div>
+        <p class="updated-note">Content refreshed December 2026 using public project announcements and industry reports. Educational only — not financial advice.</p>
       </div>
     </section>
 
@@ -119,7 +153,7 @@
         <p class="section-intro">
           Live USD prices with <strong>1-year</strong>, <strong>3-year</strong>, and <strong>5-year</strong>
           performance vs. historical daily closes. Select a time range to update all charts.
-          Data from Yahoo Finance; live spot prices from CoinGecko.
+          Core trio plus complementary networks (XLM, XDC, QNT).
         </p>
 
         <div class="chart-period-nav" role="tablist" aria-label="Chart time range">
@@ -207,79 +241,166 @@
             </div>
             <p class="chart-range-change">Period return: <strong class="chart-period-return">—</strong></p>
           </article>
+
+          <article class="chart-card chart-card-xlm" data-coin="xlm">
+            <header class="chart-card-header">
+              <div>
+                <h3>XLM</h3>
+                <p class="chart-card-name">Stellar</p>
+              </div>
+              <div class="chart-card-price">
+                <span class="chart-live-price">—</span>
+                <span class="chart-live-change">—</span>
+              </div>
+            </header>
+            <div class="chart-trend-row">
+              <div class="chart-stat"><span class="chart-stat-label">1Y</span><span class="chart-stat-val" data-period="1y">—</span></div>
+              <div class="chart-stat"><span class="chart-stat-label">3Y</span><span class="chart-stat-val" data-period="3y">—</span></div>
+              <div class="chart-stat"><span class="chart-stat-label">5Y</span><span class="chart-stat-val" data-period="5y">—</span></div>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="price-chart" aria-label="XLM price chart"></canvas>
+              <div class="chart-labels">
+                <span class="chart-start-label">—</span>
+                <span class="chart-end-label">—</span>
+              </div>
+            </div>
+            <p class="chart-range-change">Period return: <strong class="chart-period-return">—</strong></p>
+          </article>
+
+          <article class="chart-card chart-card-xdc" data-coin="xdc">
+            <header class="chart-card-header">
+              <div>
+                <h3>XDC</h3>
+                <p class="chart-card-name">XinFin / XDC Network</p>
+              </div>
+              <div class="chart-card-price">
+                <span class="chart-live-price">—</span>
+                <span class="chart-live-change">—</span>
+              </div>
+            </header>
+            <div class="chart-trend-row">
+              <div class="chart-stat"><span class="chart-stat-label">1Y</span><span class="chart-stat-val" data-period="1y">—</span></div>
+              <div class="chart-stat"><span class="chart-stat-label">3Y</span><span class="chart-stat-val" data-period="3y">—</span></div>
+              <div class="chart-stat"><span class="chart-stat-label">5Y</span><span class="chart-stat-val" data-period="5y">—</span></div>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="price-chart" aria-label="XDC price chart"></canvas>
+              <div class="chart-labels">
+                <span class="chart-start-label">—</span>
+                <span class="chart-end-label">—</span>
+              </div>
+            </div>
+            <p class="chart-range-change">Period return: <strong class="chart-period-return">—</strong></p>
+          </article>
+
+          <article class="chart-card chart-card-qnt" data-coin="qnt">
+            <header class="chart-card-header">
+              <div>
+                <h3>QNT</h3>
+                <p class="chart-card-name">Quant Network</p>
+              </div>
+              <div class="chart-card-price">
+                <span class="chart-live-price">—</span>
+                <span class="chart-live-change">—</span>
+              </div>
+            </header>
+            <div class="chart-trend-row">
+              <div class="chart-stat"><span class="chart-stat-label">1Y</span><span class="chart-stat-val" data-period="1y">—</span></div>
+              <div class="chart-stat"><span class="chart-stat-label">3Y</span><span class="chart-stat-val" data-period="3y">—</span></div>
+              <div class="chart-stat"><span class="chart-stat-label">5Y</span><span class="chart-stat-val" data-period="5y">—</span></div>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="price-chart" aria-label="QNT price chart"></canvas>
+              <div class="chart-labels">
+                <span class="chart-start-label">—</span>
+                <span class="chart-end-label">—</span>
+              </div>
+            </div>
+            <p class="chart-range-change">Period return: <strong class="chart-period-return">—</strong></p>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="xrp" class="section">
       <div class="container">
-        <div class="section-label label-xrp">XRP Ledger</div>
+        <div class="section-label label-xrp">XRP Ledger · Updated 2026</div>
         <h2>Real-world XRP use cases</h2>
 
         <article class="use-case">
           <div class="use-case-header">
             <span class="use-case-num">01</span>
-            <h3>Cross-border B2B payments for a manufacturer</h3>
+            <h3>Cross-border B2B payments &amp; On-Demand Liquidity</h3>
           </div>
           <p>
             A German auto-parts supplier invoices a Mexican assembly plant for €2.4M monthly.
-            Today that payment crosses 2–3 correspondent banks, takes 2–5 business days, and costs
-            1–3% in FX spread and fees.
+            Correspondent banking still means 2–5 days and 1–3% in FX and fees. Ripple’s ODL
+            path uses XRP as a bridge so banks skip pre-funded nostro accounts in every corridor.
           </p>
           <div class="flow">
-            <div class="flow-step"><strong>Sender bank</strong><span>Initiates ISO 20022 payment instruction</span></div>
+            <div class="flow-step"><strong>Sender bank</strong><span>ISO 20022-style payment instruction</span></div>
             <div class="flow-arrow">→</div>
-            <div class="flow-step"><strong>XRPL</strong><span>EUR stablecoin → XRP bridge → MXN stablecoin in ~4 sec</span></div>
+            <div class="flow-step"><strong>XRPL</strong><span>EUR token / RLUSD → XRP bridge → MXN (e.g. MXNB) in seconds</span></div>
             <div class="flow-arrow">→</div>
-            <div class="flow-step"><strong>Receiver bank</strong><span>Credits supplier account same day</span></div>
+            <div class="flow-step"><strong>Receiver bank</strong><span>Same-day credit to supplier</span></div>
           </div>
           <p class="detail">
-            <strong>Why XRP:</strong> The ledger's pathfinding finds the best exchange route across
-            its native DEX. Ripple's ODL uses XRP as a bridge asset so banks don't need pre-funded
-            nostro accounts in every corridor — freeing billions in trapped capital.
+            <strong>2025–2026 context:</strong> Public reporting put ODL volume around <strong>$15B in 2024</strong>
+            (up ~32% YoY), with APAC a large share of corridors. Ripple and Bitso have expanded
+            XRPL FX pairs such as <strong>RLUSD / MXNB</strong> for direct USD–MXN settlement on the Permissioned DEX.
           </p>
         </article>
 
         <article class="use-case">
           <div class="use-case-header">
             <span class="use-case-num">02</span>
-            <h3>Remittance corridor: US → Philippines</h3>
+            <h3>Remittance corridor: US → Philippines / emerging markets</h3>
           </div>
           <p>
-            A nurse in California sends $500/month to family in Manila. Traditional remittance
-            services charge $8–15 per transfer and take hours to days.
+            A nurse in California sends $500/month to family abroad. Traditional remittance
+            still charges high fixed fees. A wallet can route USD → XRP or RLUSD on XRPL → local
+            currency payout in seconds for fractions of a cent in network fees.
           </p>
           <p class="detail">
-            A mobile wallet app converts USD → XRP on XRPL → PHP stablecoin, delivered to a
-            GCash-style wallet in under 10 seconds for fractions of a cent in network fees.
-            The family receives pesos instantly without the sender holding crypto long-term —
-            the app handles conversion behind the scenes.
+            RLUSD is now used inside <strong>Ripple Payments</strong> with select providers (e.g. BKK Forex, iSend)
+            for treasury and remittance liquidity — not only retail speculation.
           </p>
         </article>
 
         <article class="use-case">
           <div class="use-case-header">
             <span class="use-case-num">03</span>
-            <h3>Tokenized bank deposits (RLUSD &amp; beyond)</h3>
+            <h3>RLUSD: enterprise stablecoin + card settlement</h3>
           </div>
           <p>
-            Ripple's RLUSD and similar issuer-backed tokens on XRPL give institutions a
-            regulated on-ledger representation of USD. A fintech can offer yield-bearing
-            dollar accounts where every unit is provably backed 1:1, redeemable through
-            the issuing trust line — auditable in real time on the public ledger.
+            Ripple USD (RLUSD) is a regulated USD stablecoin designed for institutions: remittance
+            liquidity, DeFi collateral, and settlement of tokenized assets. Across XRPL and Ethereum,
+            public reports put total RLUSD market value near <strong>$1.7B</strong> by mid-2026, with XRPL-native
+            supply growing rapidly.
+          </p>
+          <p class="detail">
+            <strong>Notable pilot:</strong> Ripple, <strong>Mastercard</strong>, WebBank, and Gemini are exploring RLUSD on XRPL
+            to settle fiat Gemini Credit Card transactions — among the first bank + card-network
+            stablecoin settlement designs on a public ledger. Japan has also approved RLUSD distribution
+            pathways (e.g. via SBI VC Trade under electronic payment rules).
           </p>
         </article>
 
         <article class="use-case">
           <div class="use-case-header">
             <span class="use-case-num">04</span>
-            <h3>CBDC bridge for central banks</h3>
+            <h3>Tokenized Treasuries &amp; RWA settlement on XRPL</h3>
           </div>
           <p>
-            Multiple central banks are piloting wholesale CBDCs. XRPL's federated sidechains and
-            interoperability work (e.g., with Palau's digital currency experiments) show how a
-            public ledger can connect siloed CBDC systems — allowing a Bank of France wCBDC to
-            settle against a Singapore dollar token without either nation giving up monetary sovereignty.
+            In 2025–2026, XRPL showed up in institutional RWA flows: for example, a cross-border
+            redemption of tokenized U.S. Treasuries involving <strong>Ondo</strong>, <strong>JPMorgan Kinexys</strong>,
+            Mastercard, and Ripple — with OUSG settling on XRPL in seconds and RLUSD as payment,
+            while tiny amounts of XRP covered network fees.
+          </p>
+          <p class="detail">
+            That pattern matters: XRPL as the <em>settlement fabric</em>, RLUSD as the dollar leg,
+            and XRP as optional bridge liquidity / fee asset — not “crypto for crypto’s sake.”
           </p>
         </article>
       </div>
@@ -287,69 +408,74 @@
 
     <section id="flare" class="section">
       <div class="container">
-        <div class="section-label label-flare">Flare Network</div>
+        <div class="section-label label-flare">Flare Network · Updated 2026</div>
         <h2>Real-world Flare use cases</h2>
 
         <article class="use-case">
           <div class="use-case-header">
             <span class="use-case-num">01</span>
-            <h3>F-Assets: XRP in DeFi without centralized wrapping</h3>
+            <h3>FXRP is live: XRP in DeFi without centralized wrapping</h3>
           </div>
           <p>
-            XRP on the XRP Ledger cannot run Ethereum-style smart contracts natively. Historically,
-            people wrapped XRP through centralized bridges — a major hack vector.
+            XRPL does not run Ethereum-style smart contracts. Centralized “wrapped XRP” bridges
+            have been a major risk. Flare’s <strong>F-Assets</strong> protocol mints <code>FXRP</code> after verifying
+            native XRPL activity, with agents posting over-collateral (including FLR) that can be
+            liquidated if positions go unhealthy.
           </p>
           <p class="detail">
-            <strong>Flare's F-Assets protocol</strong> lets agents lock XRP on XRPL and mint
-            <code>FXRP</code> on Flare. Collateral providers stake FLR to insure the system.
-            If an agent misbehaves, collateral is slashed and users are made whole. The result:
-            XRP holders can supply liquidity on Flare DEXes, borrow against FXRP, or earn yield
-            — while the underlying XRP remains secured on its native chain.
+            <strong>Milestone:</strong> FXRP launched on Flare mainnet <strong>24 Sept 2025</strong>. Early caps filled quickly;
+            by 2026 circulating FXRP was in the ~100M+ range (still a small % of XRP supply).
+            <strong>FAssets v1.3</strong> (2026) simplified minting to a direct XRPL payment into the Core Vault —
+            the same flow exchanges/custodians already use for withdrawals.
           </p>
         </article>
 
         <article class="use-case">
           <div class="use-case-header">
             <span class="use-case-num">02</span>
-            <h3>Decentralized oracles for insurance payouts</h3>
+            <h3>FTSO oracles for insurance &amp; automated markets</h3>
           </div>
           <p>
-            A parametric crop insurance smart contract on Flare pays farmers automatically when
-            rainfall drops below a threshold. Flare's <strong>FTSO</strong> (Flare Time Series Oracle)
-            aggregates price and weather data from dozens of independent providers.
+            A parametric crop insurance contract can pay farmers when rainfall or a price index
+            crosses a threshold. Flare’s <strong>FTSO</strong> aggregates independent data providers into
+            manipulation-resistant feeds — including fast block-latency updates in FTSOv2.
           </p>
           <div class="flow vertical-flow">
-            <div class="flow-step"><strong>Weather stations &amp; NOAA feeds</strong><span>Raw data submitted by providers</span></div>
+            <div class="flow-step"><strong>Weather / market feeds</strong><span>Providers submit estimates</span></div>
             <div class="flow-arrow down">↓</div>
-            <div class="flow-step"><strong>FTSO consensus</strong><span>Medianized, manipulation-resistant value</span></div>
+            <div class="flow-step"><strong>FTSO consensus</strong><span>Medianized on-chain value</span></div>
             <div class="flow-arrow down">↓</div>
-            <div class="flow-step"><strong>Insurance contract</strong><span>Auto-pays $12,000 to farmer wallet</span></div>
+            <div class="flow-step"><strong>Smart contract</strong><span>Auto-pays the policy</span></div>
           </div>
         </article>
 
         <article class="use-case">
           <div class="use-case-header">
             <span class="use-case-num">03</span>
-            <h3>State Connector: prove XRPL payment inside a Flare contract</h3>
+            <h3>Flare Data Connector (FDC): prove XRPL events on Flare</h3>
           </div>
           <p>
-            An escrow contract on Flare needs proof that a buyer sent 50,000 XRP on XRPL before
-            releasing tokenized real-estate shares. The State Connector verifies ledger data from
-            XRPL and makes it usable in EVM bytecode — no trusted middleman attesting "yes, the
-            payment happened."
+            An escrow contract on Flare needs cryptographic proof that a buyer paid 50,000 XRP on
+            XRPL before releasing tokenized shares. The <strong>Flare Data Connector</strong> (FDC) —
+            which evolved from / replaced the older State Connector — lets data providers attest
+            external payments and publish consensus roots usable by EVM contracts.
+          </p>
+          <p class="detail">
+            FDC was accepted via Flare governance (FIP.12, early 2025) and is core to F-Assets
+            verification (payment existence / nonexistence on XRPL, BTC, DOGE, and EVM chains).
           </p>
         </article>
 
         <article class="use-case">
           <div class="use-case-header">
             <span class="use-case-num">04</span>
-            <h3>FXRP as collateral for real-world asset lending</h3>
+            <h3>FXRP collateral &amp; cross-chain OFT routes</h3>
           </div>
           <p>
-            A liquidity provider deposits FXRP into a Flare lending pool. Borrowers stake
-            tokenized invoices (from Hedera — see below) as secondary collateral. Interest rates
-            are set algorithmically. XRP's deep liquidity and Flare's programmability create
-            credit markets that XRPL alone cannot host.
+            Liquidity providers deposit FXRP into Flare lending / DEX pools. Borrowers can combine
+            FXRP with tokenized invoices or other RWAs (e.g. from Hedera). Separately, FXRP OFT
+            routes can move representation across networks such as Ethereum, Base, and others —
+            while core mint/redeem security still lives in Flare’s F-Assets system.
           </p>
         </article>
       </div>
@@ -357,7 +483,7 @@
 
     <section id="hbar" class="section section-alt">
       <div class="container">
-        <div class="section-label label-hbar">Hedera Hashgraph</div>
+        <div class="section-label label-hbar">Hedera Hashgraph · Updated 2026</div>
         <h2>Real-world HBAR use cases</h2>
 
         <article class="use-case">
@@ -367,65 +493,164 @@
           </div>
           <p>
             A vaccine shipment from manufacturer → distributor → hospital must be auditable.
-            Hedera Token Service (HTS) mints a non-fungible tracking token per pallet. Each
-            handoff writes a message to the <strong>Hedera Consensus Service (HCS)</strong> —
-            an immutable, timestamped log ordered fairly across the network.
+            Hedera Token Service (HTS) mints a tracking token per pallet. Each handoff writes to
+            the <strong>Hedera Consensus Service (HCS)</strong> — an immutable, fairly ordered event log.
           </p>
           <p class="detail">
-            Regulators query HCS topics to verify chain-of-custody in seconds. Fees are
-            predictable ($0.0001 per message) — critical for high-volume logistics. HBAR
-            fuels the network; enterprises don't need to hold volatile gas tokens in large amounts
-            because fee budgets are stable.
+            Fees stay predictable (on the order of fractions of a cent), which is why logistics
+            and IoT telemetry can write continuously without unpredictable gas spikes. HBAR pays
+            for network services; enterprises can budget fees stably.
           </p>
         </article>
 
         <article class="use-case">
           <div class="use-case-header">
             <span class="use-case-num">02</span>
-            <h3>Carbon credit registry &amp; ESG reporting</h3>
+            <h3>Carbon markets at scale (DOVU, Guardian, B4E)</h3>
           </div>
           <p>
-            A reforestation project mints 10,000 tokenized carbon credits on HTS. When a
-            corporation retires credits to offset emissions, the burn is recorded on HCS and
-            flows into their ESG dashboard. Auditors — Deloitte, EY integrations exist — pull
-            directly from Hedera mirrors rather than trusting PDF reports.
+            Hedera Guardian underpins digital MRV (measurement, reporting, verification) for
+            environmental assets. <strong>DOVU</strong> tokenizes and trades carbon credits on Hedera and,
+            under a multi-year program with Veteran’s Carbon Holdings, is digitizing roughly
+            <strong>$1.1B</strong> of U.S. farmland carbon potential across millions of acres.
+          </p>
+          <p class="detail">
+            Energy consortia like <strong>Blockchain for Energy (B4ECarbon)</strong> combine IoT + AI + Guardian
+            for real-time emissions claims. Automakers such as <strong>Hyundai / Kia</strong> have used Hedera
+            as a trust layer for vehicle lifecycle greenhouse-gas data (IGIS).
           </p>
         </article>
 
         <article class="use-case">
           <div class="use-case-header">
             <span class="use-case-num">03</span>
-            <h3>Tokenized real estate fractional ownership</h3>
+            <h3>Tokenized real estate &amp; enterprise RWAs</h3>
           </div>
           <p>
-            A commercial building is tokenized into 1M HTS fungible tokens at $1 each.
-            KYC/AML checks gate the token via Hedera's native compliance hooks. Rental income
-            is distributed as stablecoin airdrops to token holders. Property management events
-            (leases signed, maintenance completed) stream to an HCS topic investors can subscribe to.
+            A commercial building can be fractionalized into HTS tokens with KYC/AML gates.
+            Lease events and maintenance records stream to HCS topics investors subscribe to.
+            Hedera’s 2026 tokenization materials emphasize ESG assets, funds, and institutional
+            workflows where auditability beats speculation.
           </p>
         </article>
 
         <article class="use-case">
           <div class="use-case-header">
             <span class="use-case-num">04</span>
-            <h3>Central bank &amp; enterprise audit trails</h3>
+            <h3>Guarantees of origin &amp; industrial ESG data</h3>
           </div>
           <p>
-            The Saudi Central Bank (SAMA) and others have explored Hedera for audit infrastructure.
-            Every policy change, wire authorization, or trade settlement produces an HCS message
-            with a consensus timestamp provable in court — stronger than a private database log
-            because no single party controls ordering.
+            Platforms like NoviqTech’s Carbon Central map live sensor data to standards and issue
+            emissions / Guarantee of Origin tokens via Guardian + HTS — spanning recycling,
+            hydrogen, and energy trading. Auditors query mirror nodes instead of trusting PDFs.
           </p>
         </article>
       </div>
     </section>
 
+    <section id="related" class="section">
+      <div class="container">
+        <h2>Related tokens worth mentioning</h2>
+        <p class="section-intro">
+          These assets sit next to the XRP / Flare / Hedera story — payments peers, Flare’s canary
+          network, trade-finance rails, and enterprise interoperability.
+        </p>
+        <div class="grid three-col">
+          <article class="card card-rlusd">
+            <div class="section-label label-rlusd">Stablecoin</div>
+            <h3>RLUSD (Ripple USD)</h3>
+            <p>
+              Enterprise USD stablecoin issued by Ripple. Used in Ripple Payments, XRPL DEX pairs
+              (including MXNB corridors), RWA settlement, and card-settlement pilots with Mastercard /
+              Gemini / WebBank. Pegged ~$1 — utility is in settlement volume, not price appreciation.
+            </p>
+            <ul>
+              <li>Institutional remittance &amp; treasury liquidity</li>
+              <li>On-ledger dollar leg for tokenized assets</li>
+              <li>Multi-chain distribution (XRPL + Ethereum and more)</li>
+            </ul>
+          </article>
+
+          <article class="card card-sgb">
+            <div class="section-label label-sgb">Flare ecosystem</div>
+            <h3>SGB (Songbird)</h3>
+            <p>
+              Songbird is Flare’s <strong>canary network</strong> — a live EVM chain with real economic value
+              where protocol upgrades (FAssets, FDC, FTSO changes) are battle-tested before Flare
+              mainnet. SGB powers fees and governance (WSGB voting) on Songbird.
+            </p>
+            <ul>
+              <li>FXRP / FAssets staged on Songbird before FLR mainnet</li>
+              <li>STP / SIP governance distinct from Flare FIPs</li>
+              <li>Same family of data protocols: FTSO, FDC</li>
+            </ul>
+          </article>
+
+          <article class="card card-xlm">
+            <div class="section-label label-xlm">Payments peer</div>
+            <h3>XLM (Stellar)</h3>
+            <p>
+              Stellar targets low-cost cross-border payments and asset issuance — often compared
+              with XRPL. Useful context when explaining remittance competition, anchored assets,
+              and NGO / fintech payout corridors alongside XRP.
+            </p>
+            <ul>
+              <li>Fast, cheap payment channels</li>
+              <li>Issued assets &amp; remittance partners</li>
+              <li>Complements (doesn’t replace) XRPL institutional focus</li>
+            </ul>
+          </article>
+
+          <article class="card card-xdc">
+            <div class="section-label label-xdc">Trade finance</div>
+            <h3>XDC (XDC Network)</h3>
+            <p>
+              Enterprise-oriented L1 focused on trade finance, invoices, and ISO 20022-aligned
+              messaging. Pairs naturally with the coffee-export / bill-of-lading stories told for
+              Hedera + XRPL — another rail for digitized trade documents and settlement.
+            </p>
+            <ul>
+              <li>Trade docs &amp; supply-chain finance</li>
+              <li>Hybrid public/permissioned enterprise design</li>
+              <li>Relevant when mapping multi-rail B2B flows</li>
+            </ul>
+          </article>
+
+          <article class="card card-qnt">
+            <div class="section-label label-qnt">Interoperability</div>
+            <h3>QNT (Quant)</h3>
+            <p>
+              Quant’s Overledger approach is about connecting bank systems and blockchains without
+              forcing a single ledger. When XRPL settles dollars, Flare runs escrow logic, and
+              Hedera stores audit trails, an interoperability layer like Quant is the “glue”
+              enterprises often evaluate.
+            </p>
+            <ul>
+              <li>Multi-chain / multi-system orchestration</li>
+              <li>Enterprise &amp; public-sector pilots</li>
+              <li>Complements specialized L1s instead of competing head-on</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="section-label">Also on the radar</div>
+            <h3>OUSG, USDC, Hashport bridges</h3>
+            <p>
+              Tokenized funds (e.g. Ondo OUSG on XRPL), major stablecoins for liquidity, and
+              bridges like Hashport (Hedera ↔ other chains) show up in real deployments even when
+              they are not “the” narrative token. Watch the settlement asset, not only the L1 gas token.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="together" class="section section-highlight">
       <div class="container">
-        <h2>How XRP, Flare &amp; HBAR work together</h2>
+        <h2>How these networks work together</h2>
         <p class="section-intro">
-          The real power emerges when each network does what it's best at. Below is a detailed
-          end-to-end scenario: <strong>international trade finance for agricultural exports</strong>.
+          The power case is layered specialization. Below is the refreshed trade-finance scenario,
+          now including RLUSD settlement and related rails.
         </p>
 
         <div class="scenario">
@@ -433,55 +658,51 @@
 
           <ol class="scenario-steps">
             <li>
-              <strong>Hedera — origination &amp; compliance</strong>
+              <strong>Hedera — origination, compliance &amp; ESG</strong>
               <p>
-                The exporter's cooperative mints an HTS token representing the bill of lading and
-                quality certificate. HCS logs every custody transfer (farm → port → vessel). The
-                Japanese buyer's compliance team verifies the audit trail via a mirror node API.
+                The cooperative mints an HTS token for the bill of lading and quality certificate.
+                HCS logs custody (farm → port → vessel). Carbon / shipping claims can be anchored
+                via Guardian-style workflows (DOVU-class registries). Buyer compliance reads mirror APIs.
               </p>
             </li>
             <li>
-              <strong>Flare — escrow &amp; conditions</strong>
+              <strong>Flare — escrow, oracles &amp; FXRP bond</strong>
               <p>
-                A smart contract on Flare holds the deal logic: release payment when (a) HCS
-                confirms port departure, (b) FTSO oracle price for coffee futures is within agreed
-                bounds, and (c) State Connector verifies an XRPL payment from the buyer's escrow account.
-                The exporter posts FXRP as performance bond collateral.
+                A Flare contract releases payment when: HCS confirms departure, FTSO prices stay in band,
+                and FDC verifies the buyer’s XRPL payment. Exporter posts FXRP as a performance bond.
               </p>
             </li>
             <li>
-              <strong>XRP Ledger — settlement</strong>
+              <strong>XRPL + RLUSD — settlement</strong>
               <p>
-                When conditions are met, the contract triggers an XRPL payment: USD stablecoin
-                converts through the native DEX into BRL stablecoin and reaches the cooperative's
-                wallet in seconds. No correspondent banks, no 5-day float.
+                Funds move as RLUSD (or local stablecoins) on XRPL with optional XRP bridging for thin
+                corridors. Settlement finalizes in seconds; no multi-day correspondent float.
+              </p>
+            </li>
+            <li>
+              <strong>Optional rails — XDC / Quant / Stellar</strong>
+              <p>
+                If the buyer’s bank already digitizes invoices on XDC, or requires Overledger-style
+                connectivity (Quant), those systems can feed the same escrow conditions. Stellar may
+                handle a secondary remittance leg to farm workers.
               </p>
             </li>
             <li>
               <strong>Flare — post-settlement DeFi</strong>
               <p>
-                The cooperative immediately supplies a portion of received value (as FXRP) to a
-                Flare liquidity pool, earning yield while they wait for the next harvest cycle —
-                capital that would otherwise sit idle in a bank account.
-              </p>
-            </li>
-            <li>
-              <strong>Hedera — reporting &amp; ESG</strong>
-              <p>
-                Carbon-neutral shipping credits are retired on Hedera. The full trade — documents,
-                payments, carbon offsets — is reconstructable from HCS topics for the roaster's
-                annual sustainability report.
+                Surplus value can sit as FXRP in Flare lending pools between harvest cycles instead
+                of idle nostro balances.
               </p>
             </li>
           </ol>
 
           <div class="integration-diagram" role="img" aria-label="Integration flow diagram">
             <div class="diagram-row">
-              <div class="diagram-node node-hbar">Hedera<br><small>Documents · Audit · ESG</small></div>
+              <div class="diagram-node node-hbar">Hedera<br><small>Docs · Audit · ESG</small></div>
               <div class="diagram-connector">↔</div>
-              <div class="diagram-node node-flare">Flare<br><small>Contracts · Oracles · FXRP</small></div>
+              <div class="diagram-node node-flare">Flare<br><small>Escrow · FDC · FXRP</small></div>
               <div class="diagram-connector">↔</div>
-              <div class="diagram-node node-xrp">XRPL<br><small>Settlement · Liquidity</small></div>
+              <div class="diagram-node node-xrp">XRPL<br><small>RLUSD · XRP · FX</small></div>
             </div>
           </div>
 
@@ -489,25 +710,30 @@
             <thead>
               <tr>
                 <th>Role</th>
-                <th>Network</th>
+                <th>Network / asset</th>
                 <th>What it handles</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Trust &amp; compliance layer</td>
+                <td>Trust &amp; compliance</td>
                 <td><span class="badge badge-hbar">HBAR</span></td>
-                <td>Tokenized docs, KYC gates, immutable event logs</td>
+                <td>Tokenized docs, HCS logs, Guardian ESG</td>
               </tr>
               <tr>
-                <td>Logic &amp; data layer</td>
-                <td><span class="badge badge-flare">Flare</span></td>
-                <td>Escrow rules, oracle prices, XRP in DeFi via F-Assets</td>
+                <td>Logic &amp; data</td>
+                <td><span class="badge badge-flare">FLR / SGB</span></td>
+                <td>Escrow, FTSO, FDC, FXRP collateral</td>
               </tr>
               <tr>
-                <td>Money movement layer</td>
-                <td><span class="badge badge-xrp">XRP</span></td>
-                <td>Fast final settlement, FX bridging, institutional stablecoins</td>
+                <td>Money movement</td>
+                <td><span class="badge badge-xrp">XRP</span> <span class="badge badge-rlusd">RLUSD</span></td>
+                <td>Settlement, FX bridging, stable dollar leg</td>
+              </tr>
+              <tr>
+                <td>Adjacent rails</td>
+                <td><span class="badge badge-xlm">XLM</span> <span class="badge badge-xdc">XDC</span> <span class="badge badge-qnt">QNT</span></td>
+                <td>Alt remittance, trade docs, interoperability</td>
               </tr>
             </tbody>
           </table>
@@ -515,12 +741,12 @@
 
         <div class="grid two-col secondary-scenarios">
           <article class="card">
-            <h3>Micro-scenario: Payroll across borders</h3>
-            <p>HBAR logs approved payroll batch → XRPL distributes stablecoins to 50 country-specific wallets in minutes → employees in Flare regions optionally stake FXRP for savings yield.</p>
+            <h3>Micro-scenario: Card settlement</h3>
+            <p>Gemini Credit Card fiat spend → Mastercard / WebBank settlement explored via RLUSD on XRPL → treasury rebalances with ODL where corridors need XRP liquidity.</p>
           </article>
           <article class="card">
             <h3>Micro-scenario: Disaster relief</h3>
-            <p>NGO mints relief vouchers on Hedera → Flare contracts release funds when FTSO confirms trigger event (earthquake magnitude) → XRPL sends stablecoins to local partner wallets instantly.</p>
+            <p>NGO issues vouchers on Hedera → Flare releases when FTSO/FDC confirms a trigger → XRPL / Stellar push stablecoins to local partners in minutes.</p>
           </article>
         </div>
       </div>
@@ -562,7 +788,7 @@ python3 -m http.server 8080
 
   <footer class="site-footer">
     <div class="container">
-      <p>Educational examples — not financial advice. Built as static HTML for simplicity.</p>
+      <p>Educational examples — not financial advice. Content refreshed Dec 2026. Built as static HTML.</p>
       <p><a href="https://github.com/nibrocsolutions/crypto-future-examples">View on GitHub</a></p>
     </div>
   </footer>

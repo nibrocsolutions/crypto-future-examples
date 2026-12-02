@@ -4,6 +4,10 @@ window.CryptoCharts = (() => {
     xrp: '#00aae4',
     flare: '#e84142',
     hbar: '#8259ef',
+    xlm: '#14b8a6',
+    xdc: '#f59e0b',
+    qnt: '#a855f7',
+    sgb: '#fb7185',
   };
 
   const PERIOD_DAYS = { '1y': 365, '3y': 1095, '5y': 1825, max: null };

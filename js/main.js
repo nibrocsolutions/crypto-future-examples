@@ -20,6 +20,10 @@ const COINS = {
   xrp: { id: 'ripple', yahoo: 'XRP-USD', decimals: 4, label: 'XRP' },
   flare: { id: 'flare-networks', yahoo: 'FLR-USD', decimals: 5, label: 'FLR' },
   hbar: { id: 'hedera-hashgraph', yahoo: 'HBAR-USD', decimals: 5, label: 'HBAR' },
+  xlm: { id: 'stellar', yahoo: 'XLM-USD', decimals: 4, label: 'XLM' },
+  xdc: { id: 'xdce-crowd-sale', yahoo: 'XDC-USD', decimals: 5, label: 'XDC' },
+  qnt: { id: 'quant-network', yahoo: 'QNT-USD', decimals: 2, label: 'QNT' },
+  sgb: { id: 'songbird', yahoo: null, decimals: 6, label: 'SGB' },
 };
 
 const TREND_PERIODS = [
@@ -202,6 +206,8 @@ function toHistoryPoints(timestamps, closes, livePrice) {
 }
 
 async function fetchYahooHistory(yahooSymbol) {
+  if (!yahooSymbol) throw new Error('No Yahoo symbol');
+
   const url =
     `https://query1.finance.yahoo.com/v8/finance/chart/${yahooSymbol}` +
     `?interval=1d&range=5y`;

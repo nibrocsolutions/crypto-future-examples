@@ -1,6 +1,6 @@
 # Crypto Future Examples
 
-A static web guide explaining real-world future use cases for **XRP**, **Flare**, and **Hedera (HBAR)** — and how they can work together.
+A static web guide explaining real-world future use cases for **XRP**, **Flare**, and **Hedera (HBAR)** — plus related assets (**RLUSD**, **SGB**, **XLM**, **XDC**, **QNT**) — and how they can work together. Content refreshed December 2026.
 
 No Node.js, npm, or build step required.
 
@@ -28,10 +28,11 @@ The header bar shows live USD prices (CoinGecko). The **Trends** section include
 
 | Section | Topics |
 |---------|--------|
-| **XRP** | Cross-border B2B payments, remittances, tokenized deposits, CBDC bridges |
-| **Flare** | F-Assets (FXRP), decentralized oracles, State Connector, DeFi collateral |
-| **HBAR** | Supply chain provenance, carbon credits, tokenized real estate, audit trails |
-| **Together** | End-to-end trade finance scenario combining all three networks |
+| **XRP** | ODL payments, remittances, RLUSD / Mastercard pilots, tokenized Treasuries |
+| **Flare** | FXRP mainnet, FDC, FTSO, FAssets v1.3, Songbird canary testing |
+| **HBAR** | Supply chain, DOVU carbon, Guardian ESG, industrial guarantees of origin |
+| **Related** | RLUSD, SGB, Stellar (XLM), XDC, Quant (QNT) |
+| **Together** | Multi-rail trade finance scenario with settlement + escrow + audit |
 
 ## Project structure
 

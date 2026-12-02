@@ -11,6 +11,16 @@
   --flare-dim: rgba(232, 65, 66, 0.12);
   --hbar: #8259ef;
   --hbar-dim: rgba(130, 89, 239, 0.12);
+  --xlm: #14b8a6;
+  --xlm-dim: rgba(20, 184, 166, 0.12);
+  --xdc: #f59e0b;
+  --xdc-dim: rgba(245, 158, 11, 0.12);
+  --qnt: #a855f7;
+  --qnt-dim: rgba(168, 85, 247, 0.12);
+  --sgb: #fb7185;
+  --sgb-dim: rgba(251, 113, 133, 0.12);
+  --rlusd: #38bdf8;
+  --rlusd-dim: rgba(56, 189, 248, 0.12);
   --radius: 12px;
   --font: "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "SF Mono", "Fira Code", Consolas, monospace;
@@ -125,6 +135,10 @@ body {
 .ticker-xrp .ticker-symbol { color: var(--xrp); }
 .ticker-flare .ticker-symbol { color: var(--flare); }
 .ticker-hbar .ticker-symbol { color: var(--hbar); }
+.ticker-xlm .ticker-symbol { color: var(--xlm); }
+.ticker-xdc .ticker-symbol { color: var(--xdc); }
+.ticker-qnt .ticker-symbol { color: var(--qnt); }
+.ticker-sgb .ticker-symbol { color: var(--sgb); }
 
 .ticker-price {
   font-family: var(--mono);
@@ -208,6 +222,39 @@ body {
 .chart-card-xrp { border-top: 3px solid var(--xrp); }
 .chart-card-flare { border-top: 3px solid var(--flare); }
 .chart-card-hbar { border-top: 3px solid var(--hbar); }
+.chart-card-xlm { border-top: 3px solid var(--xlm); }
+.chart-card-xdc { border-top: 3px solid var(--xdc); }
+.chart-card-qnt { border-top: 3px solid var(--qnt); }
+
+.chip-xlm { background: var(--xlm-dim); color: var(--xlm); border-color: rgba(20, 184, 166, 0.3); }
+.chip-xdc { background: var(--xdc-dim); color: var(--xdc); border-color: rgba(245, 158, 11, 0.3); }
+.chip-qnt { background: var(--qnt-dim); color: var(--qnt); border-color: rgba(168, 85, 247, 0.3); }
+.chip-sgb { background: var(--sgb-dim); color: var(--sgb); border-color: rgba(251, 113, 133, 0.3); }
+.chip-rlusd { background: var(--rlusd-dim); color: var(--rlusd); border-color: rgba(56, 189, 248, 0.3); }
+
+.label-xlm { background: var(--xlm-dim); color: var(--xlm); }
+.label-xdc { background: var(--xdc-dim); color: var(--xdc); }
+.label-qnt { background: var(--qnt-dim); color: var(--qnt); }
+.label-sgb { background: var(--sgb-dim); color: var(--sgb); }
+.label-rlusd { background: var(--rlusd-dim); color: var(--rlusd); }
+
+.card-xlm { border-top: 3px solid var(--xlm); }
+.card-xdc { border-top: 3px solid var(--xdc); }
+.card-qnt { border-top: 3px solid var(--qnt); }
+.card-sgb { border-top: 3px solid var(--sgb); }
+.card-rlusd { border-top: 3px solid var(--rlusd); }
+
+.badge-xlm { background: var(--xlm-dim); color: var(--xlm); }
+.badge-xdc { background: var(--xdc-dim); color: var(--xdc); }
+.badge-qnt { background: var(--qnt-dim); color: var(--qnt); }
+.badge-sgb { background: var(--sgb-dim); color: var(--sgb); }
+.badge-rlusd { background: var(--rlusd-dim); color: var(--rlusd); }
+
+.updated-note {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
 
 .chart-card-header {
   display: flex;
